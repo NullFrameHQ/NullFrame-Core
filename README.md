@@ -181,6 +181,24 @@ That's pretty much it. If your computer was built in the last decade, you should
 
 ---
 
+## AI assistance
+
+The idea for NullFrame Core started while I was developing Myelin, when I realized terrain generation deserves its own engine mod. It has a lot of pros too: other developers can use it for their own projects, and I can put the core parts of my future mods in one library mod.
+
+I designed how everything works and behaves, like building on top of Cubiomes, creating multiple sampling steps, using interpolation to connect them, a world-aligned grid for coarser sampling steps, AVX2 and optional AVX-512 support, baking vegetation directly into prepared chunk sections without a separate vegetation cache, custom palettes, the region path and more.
+
+Even crazier, some of the ideas I later implemented came to me in my sleep :D such as giving every worker its own reusable DirectByteBuffer.
+
+However, as some might dislike, almost all of the code was written by my AI agents, based on my designs and directing. I made the decisions, rejected ideas I didn't like, and spent a lot of time benchmarking, debugging and testing it on different servers.
+
+If there is a major part of the code my agents didn't write, it would be Cubiomes itself. Cubiomes is not my work, and all credit for it goes to Cubitect and its contributors.
+
+The numbers on this page are from my own tests, and I made the assets myself.
+
+I've probably run more benchmarks on Core and Myelin than I've played Minecraft this year. Although some issues remain (for example, some plants on chunk borders are not fully generated), I tried to make sure that no major issues remain that could affect gameplay.
+
+---
+
 ## Credits
 
 - **[cubiomes](https://github.com/Cubitect/cubiomes)** by Cubitect — the terrain
